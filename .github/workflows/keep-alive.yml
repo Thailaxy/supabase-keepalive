@@ -1,9 +1,9 @@
- name: Supabase Keep Alive
+  name: Supabase Keep Alive
 
   on:
     schedule:
-      - cron: '0 8 */3 * *'   # runs every 3 days at 8am UTC
-    workflow_dispatch:         # allows manual trigger
+      - cron: '0 8 */3 * *'
+    workflow_dispatch:
 
   jobs:
     ping:
@@ -11,15 +11,9 @@
       steps:
         - name: Ping Supabase
           run: |
-            curl -s -o /dev/null -w "%{http_code}" \
-              -X POST "$SUPABASE_URL/rest/v1/rpc/ping_db" \
-              -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqZnhpcWhqZmZjZmZ5Z3R0c2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwNjc2ODQsImV4cCI6MjA4OTY0MzY4NH0.cvxRouFZK3ev3IZDeX_5AuMRs3dUjK9Ar0h_Qq3NXDM" \
-              -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqZnhpcWhqZmZjZmZ5Z3R0c2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwNjc2ODQsImV4cCI6MjA4OTY0MzY4NH0.cvxRouFZK3ev3IZDeX_5AuMRs3dUjK9Ar0h_Qq3NXDM" \
-              || true
-            # fallback: just query a system table
             curl -s -o /dev/null \
-              "https://wjfxiqhjffcffygttsgd.supabase.co/rest/v1/?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqZnhpcWhqZmZjZmZ5Z3R0c2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwNjc2ODQsImV4cCI6MjA4OTY0MzY4NH0.cvxRouFZK3ev3IZDeX_5AuMRs3dUjK9Ar0h_Qq3NXDM"
+              "$SUPABASE_URL/rest/v1/?apikey=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqZnhpcWhqZmZjZmZ5Z3R0c2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwNjc2ODQsImV4cCI6MjA4OTY0MzY4NH0.cvxRouFZK3ev3IZDeX_5AuMRs3dUjK9Ar0h_Qq3NXDM"
             echo "Pinged Supabase at $(date)"
           env:
-            SUPABASE_URL: ${{ secrets.https://wjfxiqhjffcffygttsgd.supabase.co }}
+            SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
             SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqZnhpcWhqZmZjZmZ5Z3R0c2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwNjc2ODQsImV4cCI6MjA4OTY0MzY4NH0.cvxRouFZK3ev3IZDeX_5AuMRs3dUjK9Ar0h_Qq3NXDM }}
